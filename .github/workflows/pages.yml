@@ -20,15 +20,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/upload-pages-artifact@v3
+      - name: Prepare static website
+        run: |
+          mkdir -p _site
+          cp index.html manifest.webmanifest sw.js .nojekyll _site/
+          cp -R assets icons _site/
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: |
-            index.html
-            assets/
-            icons/
-            manifest.webmanifest
-            sw.js
-            .nojekyll
+          path: _site
+          include-hidden-files: true
 
   deploy:
     needs: build
